@@ -21,7 +21,7 @@ Death is the only end.
 
 ## Table of Content
 
-- [Motivation](#motivation)
+- [Why this project](#why-this-project)
 - [Design & Architecture](#design-and-architecture)
 - [Tech Stack](#tech-stack)
 - [How to Run](#how-to-run)
@@ -29,10 +29,21 @@ Death is the only end.
 - [License](#license)
 - [Author](#author)
 
-## <a name="motivation">Motivation</a>
+## <a name="why-this-project">Why this project</a>
 
-I decided to develop this game because I want to test my skills in agentic development.  
-I used _only_ the free tier of OpenCode with DeepSeek V4.1 Flash Free. It took around seven days to achieve the **fully playable** MVP - `version 0.9.0`.
+*Part of a series of agentic-development lab notes: [loswick](https://github.com/Wesley-Nunes/loswick) → **skill-issue-dg** → [malagueta](https://github.com/Wesley-Nunes/malagueta).*
+
+After loswick, I wanted to know whether how the work is organised matters more than the model. Could an agent team with explicit roles — an orchestrator gating docs, design, programmer and QA — take a full game from nothing to playable, using only a free model?
+
+A complete vertical slice was the point: a dark-fantasy action roguelike with real loop rules, a shop, a boss and a release. It is big enough that planning, handoffs and review have to be real, and small enough that one operator can still make every product call.
+
+**Experiment log** — Oct–Nov 2026 · OpenCode free tier, DeepSeek V4.1 Flash Free · ~7 days to MVP 0.9.0 · $0
+
+### What I observed
+
+- The hypothesis held for a playable vertical slice: version 0.9.0 shipped in about seven days on a free model — roughly 7,300 lines of TypeScript, 3,450 lines of unit tests (198 unit tests), 33 Cypress browser tests, zero runtime dependencies, GitHub Actions and a live Vercel build.
+- The structure did most of the work. The fixed order — docs → design → programmer → QA, each behind an orchestrator gate — left a file behind for every handoff, and QA verified behaviour against the task and design contract with recorded evidence.
+- What it did not prove: automated tests prove rules and pixels, not fun, and the product calls — scope, feel, acceptance — stayed with me. The workflow is heavier than the game, deliberately: the process artifacts are a large part of what this experiment was measuring.
 
 ### AI agent
 
